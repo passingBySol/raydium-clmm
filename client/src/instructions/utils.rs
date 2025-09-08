@@ -2,7 +2,7 @@ use anchor_lang::AccountDeserialize;
 use anyhow::Result;
 use raydium_amm_v3::libraries::fixed_point_64;
 use raydium_amm_v3::libraries::*;
-use raydium_amm_v3::states::*;
+pub use raydium_amm_v3::states::*;
 use solana_client::rpc_client::RpcClient;
 use solana_sdk::program_pack::Pack;
 use solana_sdk::{account::Account, pubkey::Pubkey};
@@ -313,7 +313,7 @@ pub fn get_out_put_amount_and_remaining_accounts(
     sqrt_price_limit_x64: Option<u128>,
     zero_for_one: bool,
     is_base_input: bool,
-    pool_config: &AmmConfig,
+    trade_fee_rate: u32,
     pool_state: &PoolState,
     tickarray_bitmap_extension: &TickArrayBitmapExtension,
     tick_arrays: &mut VecDeque<TickArrayState>,
@@ -326,7 +326,7 @@ pub fn get_out_put_amount_and_remaining_accounts(
         zero_for_one,
         is_base_input,
         is_pool_current_tick_array,
-        pool_config.trade_fee_rate,
+        trade_fee_rate,
         input_amount,
         current_valid_tick_array_start_index,
         sqrt_price_limit_x64.unwrap_or(0),
